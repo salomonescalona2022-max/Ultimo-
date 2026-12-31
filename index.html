@@ -301,7 +301,7 @@
         </figure>
         <figure class="photo">
           <img data-photo="cap2_4" src="Screenshot_20261231-004048.jpg" alt="Registro de video" />
-          <figcaption>Me fasciné este video</figcaption>
+          <figcaption>Me gustó este video</figcaption>
         </figure>
       </div>
       <div class="sheet-footer"><span>Anuario del 2026</span><span>II · Proyectos juntos</span></div>
@@ -391,6 +391,15 @@
       </div>
       <div class="columns">
         <p class="dropcap">Sección conmemorativa de algunas de tus fotos durmiendo. Dejé de tomarlas porque a lo último ya no te gustaba, pero tenía que incluirlas porque de estas fotos fue que me nació la idea de este anuario.</p>
+        <figure class="photo no-caption">
+          <img data-photo="anexo_1" src="IMG-20261110-WA0032(1).jpg" alt="Foto durmiendo 1" />
+        </figure>
+        <figure class="photo no-caption">
+          <img data-photo="anexo_2" src="IMG-20261231-WA0003.jpg" alt="Foto durmiendo 2" />
+        </figure>
+        <figure class="photo no-caption">
+          <img data-photo="anexo_3" src="IMG-20260628-WA0124.jpg" alt="Foto durmiendo 3" />
+        </figure>
         <p><strong>Películas que tienes que ver para la carrera:</strong></p>
         <ul class="movie-list">
           <li>Iron Man 1, 2 y 3</li>
@@ -403,15 +412,6 @@
           <li>Pasajeros</li>
           <li>Todas las de Spider-Man</li>
         </ul>
-        <figure class="photo no-caption">
-          <img data-photo="anexo_1" src="IMG-20261110-WA0032(1).jpg" alt="Foto durmiendo 1" />
-        </figure>
-        <figure class="photo no-caption">
-          <img data-photo="anexo_2" src="IMG-20261231-WA0003.jpg" alt="Foto durmiendo 2" />
-        </figure>
-        <figure class="photo no-caption">
-          <img data-photo="anexo_3" src="IMG-20260628-WA0124.jpg" alt="Foto durmiendo 3" />
-        </figure>
       </div>
       <div class="sheet-footer"><span>Anuario del 2026</span><span>Anexo · Recopilación final</span></div>
     </article>
@@ -462,12 +462,12 @@
 
     function detectDevice() {
       const ua = navigator.userAgent || "";
-      if (/iPhone/i.test(ua)) return "iPhone (iOS)";
-      if (/iPad/i.test(ua)) return "iPad (iPadOS)";
+      if (/iPhone/i.test(ua)) return "iPhone";
+      if (/iPad/i.test(ua)) return "iPad";
       const match = ua.match(/Android[^;]*;\s*([^;)]+)/i);
       if (match && match[1]) return "Android (" + match[1].trim() + ")";
       if (/Android/i.test(ua)) return "Android";
-      return ua.slice(0, 60) || "Desconocido";
+      return "Computadora";
     }
 
     function formatDuration(ms) {
@@ -480,10 +480,6 @@
       if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
       const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
       const payload = JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text });
-      if (navigator.sendBeacon) {
-        const blob = new Blob([payload], { type: "application/json" });
-        if (navigator.sendBeacon(url, blob)) return;
-      }
       fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -491,6 +487,17 @@
         keepalive: true
       }).catch(() => {});
     }
+
+    function sendOpenNotice() {
+      sendTelegram(
+        `✨ Anuario del 2026 abierto\n` +
+        `🕒 Hora: ${entryTime.toLocaleTimeString("es-VE")}\n` +
+        `📱 Equipo: ${detectDevice()}\n` +
+        `📍 Ubicación aprox.: ${approxLocation}`
+      );
+    }
+
+    sendOpenNotice();
 
     fetch("https://ipapi.co/json/")
       .then(r => r.ok ? r.json() : null)
@@ -558,13 +565,6 @@
 
     window.addEventListener("pagehide", () => sendExitReport("cerró / salió"));
     window.addEventListener("beforeunload", () => sendExitReport("descargó / salió"));
-
-    sendTelegram(
-      `✨ Anuario del 2026 abierto\n` +
-      `🕒 Hora: ${entryTime.toLocaleTimeString("es-VE")}\n` +
-      `📱 Equipo: ${detectDevice()}\n` +
-      `📍 Ubicación aprox.: ${approxLocation}`
-    );
   </script>
 </body>
 </html>
