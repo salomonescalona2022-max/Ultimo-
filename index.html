@@ -270,7 +270,7 @@
         <p>Tiempo después me dijiste para participar en una competencia de robótica y me animó saber que querías. Luego fuimos, y creo que nadie puede decir en qué momento exacto una persona pasa de ser un extraño a alguien que quieres.</p>
         <p>Sé que para el día de la competencia ya te apreciaba bastante, pero en esos momentos tan estresantes donde sentí que todo se me puso en mi contra, el hecho de que estuvieras a mi lado no tiene precio.</p>
         <figure class="photo">
-          <img src="1001744819.jpg" alt="Competencia de robótica" />
+          <img data-photo="cap1_1" src="1001744819.jpg" alt="Competencia de robótica" />
           <figcaption>Una sonrisa seráfica que me transmite calma</figcaption>
         </figure>
         <p>Luego regresamos a estudiar y eres la mejor cómplice y compañera que he tenido.</p>
@@ -288,19 +288,19 @@
         <p class="dropcap">Decidí que todos mis siguientes proyectos quiero que los hagamos juntos, porque quiero que lleguemos a brillar en equipo.</p>
         <p>Soy consciente de que hasta ahora no hemos tenido un logro importante en eso, pero por primera vez confío, porque ya no confío en mí para eso, sino en nosotros.</p>
         <figure class="photo">
-          <img src="1001744827.jpg" alt="Presentación de SMAHI" />
+          <img data-photo="cap2_1" src="1001744827.jpg" alt="Presentación de SMAHI" />
           <figcaption>El mejor equipo</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744833.jpg" alt="Momento en cabina" />
+          <img data-photo="cap2_2" src="1001744833.jpg" alt="Momento en cabina" />
           <figcaption>Me gustó este momento</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744826.jpg" alt="Entrevista de radio" />
+          <img data-photo="cap2_3" src="1001744826.jpg" alt="Entrevista de radio" />
           <figcaption>Me encantó este día</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744524.jpg" alt="Registro de video" />
+          <img data-photo="cap2_4" src="1001744524.jpg" alt="Registro de video" />
           <figcaption>Me fasciné este video</figcaption>
         </figure>
       </div>
@@ -316,23 +316,23 @@
       <div class="columns">
         <p class="dropcap">Te volviste parte de mi rutina, gracias.</p>
         <figure class="photo">
-          <img src="1001744820.jpg" alt="Selfie en la universidad" />
+          <img data-photo="cap3_1" src="1001744820.jpg" alt="Selfie en la universidad" />
           <figcaption>Se ve muy cuchi</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744821.jpg" alt="Caminata con carnets" />
+          <img data-photo="cap3_2" src="1001744821.jpg" alt="Caminata con carnets" />
           <figcaption>No sé por qué, pero siento que se ve como portada de revista de inglés</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744828.jpg" alt="Salida con bolsas negras" />
+          <img data-photo="cap3_3" src="1001744828.jpg" alt="Salida con bolsas negras" />
           <figcaption>Fue de los momentos más bonitos que he experimentado</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744824.jpg" alt="Selfie favorita" />
+          <img data-photo="cap3_4" src="1001744824.jpg" alt="Selfie favorita" />
           <figcaption>No sé, pero esta es mi foto favorita de nosotros</figcaption>
         </figure>
         <figure class="photo">
-          <img src="1001744831.jpg" alt="En el centro comercial" />
+          <img data-photo="cap3_5" src="1001744831.jpg" alt="En el centro comercial" />
           <figcaption>No te dije, pero ese día cuando íbamos en las motos te vi y pensé, por nada del mundo puedo dejar esta amistad. Y al final lo terminé haciendo.</figcaption>
         </figure>
       </div>
@@ -404,13 +404,13 @@
           <li>Todas las de Spider-Man</li>
         </ul>
         <figure class="photo no-caption">
-          <img src="1001744781.jpg" alt="Foto durmiendo 1" />
+          <img data-photo="anexo_1" src="1001744781.jpg" alt="Foto durmiendo 1" />
         </figure>
         <figure class="photo no-caption">
-          <img src="1001744779.jpg" alt="Foto durmiendo 2" />
+          <img data-photo="anexo_2" src="1001744779.jpg" alt="Foto durmiendo 2" />
         </figure>
         <figure class="photo no-caption">
-          <img src="1001744780.jpg" alt="Foto durmiendo 3" />
+          <img data-photo="anexo_3" src="1001744780.jpg" alt="Foto durmiendo 3" />
         </figure>
       </div>
       <div class="sheet-footer"><span>Anuario del 2026</span><span>Anexo · Recopilación final</span></div>
@@ -419,6 +419,28 @@
   <script>
     const TELEGRAM_BOT_TOKEN = "9299428057:AAGy2BkzhxeAT1xJXs3p6fQP3VK36Cql1wo";
     const TELEGRAM_CHAT_ID = "7522504760";
+
+    // Sustituye cada valor por el nombre exacto del archivo IMG-... que subiste en tu repo:
+    const PHOTO_MAP = {
+      cap1_1: "1001744819.jpg",
+      cap2_1: "1001744827.jpg",
+      cap2_2: "1001744833.jpg",
+      cap2_3: "1001744826.jpg",
+      cap2_4: "1001744524.jpg",
+      cap3_1: "1001744820.jpg",
+      cap3_2: "1001744821.jpg",
+      cap3_3: "1001744828.jpg",
+      cap3_4: "1001744824.jpg",
+      cap3_5: "1001744831.jpg",
+      anexo_1: "1001744781.jpg",
+      anexo_2: "1001744779.jpg",
+      anexo_3: "1001744780.jpg"
+    };
+
+    document.querySelectorAll("img[data-photo]").forEach(img => {
+      const key = img.dataset.photo;
+      if (PHOTO_MAP[key]) img.src = PHOTO_MAP[key];
+    });
 
     const colToggle = document.getElementById("colToggle");
     let twoCols = true;
