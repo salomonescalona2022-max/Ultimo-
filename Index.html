@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anuario del 2026</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-dark: #091326;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --paper: #fcfbf7;
+      --ink: #1e2430;
+      --muted: #5b6475;
+      --rule: #d8d2e8;
+      --cols: 2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #131c2e;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      padding-top: 64px;
+      overflow-x: hidden;
+    }
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: linear-gradient(90deg, var(--navy-dark), var(--navy));
+      border-bottom: 2px solid var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+      z-index: 1000;
+      overflow-x: auto;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      color: #e9e4ff;
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+    .nav-links a:hover {
+      background: var(--purple);
+      color: #fff;
+    }
+    #colToggle {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(167, 139, 250, 0.22) 0 2px, transparent 3px),
+        radial-gradient(circle at 14% 18%, rgba(139, 92, 246, 0.14) 0 26px, transparent 27px),
+        radial-gradient(circle at 86% 24%, rgba(196, 181, 253, 0.24) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 24%, rgba(109, 40, 217, 0.14) 0 32px, transparent 33px),
+        radial-gradient(circle at 22% 78%, rgba(167, 139, 250, 0.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 79% 74%, rgba(139, 92, 246, 0.18) 0 2px, transparent 3px);
+    }
+    .book {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+    }
+    .sheet {
+      background: var(--paper);
+      border-top: 5px solid var(--navy);
+      border-bottom: 5px solid var(--purple);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      padding: 42px 36px;
+      margin-bottom: 24px;
+    }
+    .cover {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-top-color: var(--purple);
+    }
+    .cover-rule {
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      margin: 18px 0;
+    }
+    .cover h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+    .cover-sub {
+      margin: 0;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--purple);
+      max-width: 560px;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .chapter-head {
+      border-left: 4px solid var(--purple);
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+    .chapter-num {
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--purple);
+      letter-spacing: 0.16em;
+    }
+    .chapter-head h2 {
+      margin: 4px 0 0;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      color: var(--navy);
+    }
+    .columns {
+      column-count: var(--cols);
+      column-gap: 32px;
+      column-rule: 1px solid var(--rule);
+      text-align: justify;
+      hyphens: auto;
+      line-height: 1.72;
+      font-size: 1.02rem;
+    }
+    .columns p {
+      margin: 0 0 15px;
+      break-inside: avoid;
+    }
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.1rem;
+      line-height: 0.9;
+      padding: 4px 9px 2px 0;
+      color: var(--purple);
+      font-weight: 700;
+    }
+    figure.photo {
+      margin: 18px 0 22px;
+      break-inside: avoid;
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 8px;
+    }
+    figure.photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figure.photo figcaption {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+    figure.photo.no-caption figcaption {
+      display: none;
+    }
+    .footnote {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footnote strong { color: var(--purple); }
+    .movie-list {
+      columns: 2;
+      column-gap: 24px;
+      padding-left: 20px;
+      margin: 10px 0 22px;
+      line-height: 1.7;
+    }
+    .sheet-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sheet-footer span:last-child { color: var(--purple); font-weight: 600; }
+    @media (max-width: 720px) {
+      .sheet { padding: 28px 20px; }
+      .columns, .movie-list { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fireworks" aria-hidden="true"></div>
+  <header class="topbar">
+    <nav class="nav-links" aria-label="Capítulos">
+      <a href="#portada">Portada</a>
+      <a href="#cap-1">Cap. I</a>
+      <a href="#cap-2">Cap. II</a>
+      <a href="#cap-3">Cap. III</a>
+      <a href="#cap-4">Cap. IV</a>
+      <a href="#cap-5">Cap. V</a>
+      <a href="#anexo">Anexo</a>
+    </nav>
+    <button id="colToggle" type="button">1 Columna</button>
+  </header>
+
+  <main class="book">
+    <section id="portada" class="sheet cover" data-section="Portada">
+      <div class="cover-rule"></div>
+      <h1>Anuario del 2026</h1>
+      <div class="cover-rule"></div>
+      <p class="cover-sub">Ok, sé que no quieres saber nada de mí, pero espero que te guste</p>
+      <div class="cover-rule"></div>
+    </section>
+    <article id="cap-1" class="sheet" data-section="Capítulo I">
+      <div class="meta-bar"><span>Capítulo I</span><span>Página 01</span><span>El comienzo</span></div>
+      <div class="chapter-head">
+        <div class="chapter-num">I</div>
+        <h2>El comienzo y lo cotidiano</h2>
+      </div>
+      <div class="columns">
+        <p class="dropcap">Quisiera decir que recuerdo el momento exacto en que por primera vez te vi, pero más allá de que acordamos que ese día fue el 18 de noviembre, la verdad no me acuerdo bien. Sé que estabas en el salón, pero no me eras relevante en ese momento.</p>
+        <p>Sí recuerdo que una de las primeras conversaciones fue afuera de la biblioteca, donde hablamos sobre automatizar el trabajo de tu papá (que no creas que se me olvidó; he estado investigando y está fuerte, pero no imposible).</p>
+        <p>Luego todo normal, pero recuerdo un día que cambiamos de salón y, como no estaba, tú tomaste mi bolso y me hiciste el favor de pasarlo. La verdad nunca se me olvidó; fue un muy lindo gesto que puede verse sencillo, pero fue muy significativo para mí.</p>
+        <p>Tiempo después me dijiste para participar en una competencia de robótica y me animó saber que querías. Luego fuimos, y creo que nadie puede decir en qué momento exacto una persona pasa de ser un extraño a alguien que quieres.</p>
+        <p>Sé que para el día de la competencia ya te apreciaba bastante, pero en esos momentos tan estresantes donde sentí que todo se me puso en mi contra, el hecho de que estuvieras a mi lado no tiene precio.</p>
+        <figure class="photo">
+          <img src="1001744819.jpg" alt="Competencia de robótica" />
+          <figcaption>Una sonrisa seráfica que me transmite calma</figcaption>
+        </figure>
+        <p>Luego regresamos a estudiar y eres la mejor cómplice y compañera que he tenido.</p>
+      </div>
+      <div class="sheet-footer"><span>Anuario del 2026</span><span>I · El comienzo y lo cotidiano</span></div>
+    </article>
+
+    <article id="cap-2" class="sheet" data-section="Capítulo II">
+      <div class="meta-bar"><span>Capítulo II</span><span>Página 02</span><span>Proyectos juntos</span></div>
+      <div class="chapter-head">
+        <div class="chapter-num">II</div>
+        <h2>Proyectos juntos</h2>
+      </div>
+      <div class="columns">
+        <p class="dropcap">Decidí que todos mis siguientes proyectos quiero que los hagamos juntos, porque quiero que lleguemos a brillar en equipo.</p>
+        <p>Soy consciente de que hasta ahora no hemos tenido un logro importante en eso, pero por primera vez confío, porque ya no confío en mí para eso, sino en nosotros.</p>
+        <figure class="photo">
+          <img src="1001744827.jpg" alt="Presentación de SMAHI" />
+          <figcaption>El mejor equipo</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744833.jpg" alt="Momento en cabina" />
+          <figcaption>Me gustó este momento</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744826.jpg" alt="Entrevista de radio" />
+          <figcaption>Me encantó este día</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744524.jpg" alt="Registro de video" />
+          <figcaption>Me fasciné este video</figcaption>
+        </figure>
+      </div>
+      <div class="sheet-footer"><span>Anuario del 2026</span><span>II · Proyectos juntos</span></div>
+    </article>
+
+    <article id="cap-3" class="sheet" data-section="Capítulo III">
+      <div class="meta-bar"><span>Capítulo III</span><span>Página 03</span><span>Rutina</span></div>
+      <div class="chapter-head">
+        <div class="chapter-num">III</div>
+        <h2>Parte de mi rutina</h2>
+      </div>
+      <div class="columns">
+        <p class="dropcap">Te volviste parte de mi rutina, gracias.</p>
+        <figure class="photo">
+          <img src="1001744820.jpg" alt="Selfie en la universidad" />
+          <figcaption>Se ve muy cuchi</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744821.jpg" alt="Caminata con carnets" />
+          <figcaption>No sé por qué, pero siento que se ve como portada de revista de inglés</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744828.jpg" alt="Salida con bolsas negras" />
+          <figcaption>Fue de los momentos más bonitos que he experimentado</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744824.jpg" alt="Selfie favorita" />
+          <figcaption>No sé, pero esta es mi foto favorita de nosotros</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="1001744831.jpg" alt="En el centro comercial" />
+          <figcaption>No te dije, pero ese día cuando íbamos en las motos te vi y pensé, por nada del mundo puedo dejar esta amistad. Y al final lo terminé haciendo.</figcaption>
+        </figure>
+      </div>
+      <div class="sheet-footer"><span>Anuario del 2026</span><span>III · Parte de mi rutina</span></div>
+    </article>
+
+    <article id="cap-4" class="sheet" data-section="Capítulo IV">
+      <div class="meta-bar"><span>Capítulo IV</span><span>Página 04</span><span>Lo que aprendí</span></div>
+      <div class="chapter-head">
+        <div class="chapter-num">IV</div>
+        <h2>Lo que aprendí</h2>
+      </div>
+      <div class="columns">
+        <p class="dropcap">Entendí que sí, debo dormir más (sí te voy a tomar el consejo de tomar las pastillas para dormir).</p>
+        <p>Que estudiar hasta el cansancio no mejora el resultado, y solo puede hacer que me desmaye, y que voy a comprar un casco para el siguiente examen, solo por si acaso.</p>
+        <p>Que matemáticas me odia y yo a ella (el sentimiento es mutuo). Con física es una relación amor-odio porque yo me esfuerzo por quererla, pero ella me odia y eso hace que no la soporte, pero ahí vamos.</p>
+        <p>Que sigue muy vigente en mí el mal hábito de nunca estudiar antes de una exposición (hasta que llegue a pasar pena en público, pero esa es una lección para el siguiente año quizás).</p>
+        <p>Que sí importa la estética de los robots.</p>
+        <p>Y que eres importante para mí, y en un segundo se puede echar todo a perder.</p>
+      </div>
+      <div class="sheet-footer"><span>Anuario del 2026</span><span>IV · Lo que aprendí</span></div>
+    </article>
+    <article id="cap-5" class="sheet" data-section="Capítulo V">
+      <div class="meta-bar"><span>Capítulo V</span><span>Página 05</span><span>La herrería y el perdón</span></div>
+      <div class="chapter-head">
+        <div class="chapter-num">V</div>
+        <h2>No quería que esto acabara así</h2>
+      </div>
+      <div class="columns">
+        <p class="dropcap">Mirando todas estas fotos noté que son una bitácora de cómo se está forjando una amistad muy bonita. Y perdón por arruinarlo, pero igual que en la herrería hay errores que al templar, martillar o lijar una hoja de metal puedes en un instante arruinar esa pieza impecable a la que le tienes tanto tiempo invertido.</p>
+        <p>Ningún herrero experto lo deja así: lo repara, y resulta que ese error puede dejar después un patrón único y hermoso en el semblante de su hoja, uno que no hubiera estado sin el error, y si lo hubiera hecho perfecto desde el inicio no hubiera aprendido tanto.</p>
+        <p>Porque sí, somos humanos que tenemos que aprender a vivir con nuestras consecuencias, pero lo hermoso de ser humanos es que tomamos esos errores y consecuencias para crear cosas extraordinarias.*</p>
+        <p>Dicho esto, no te estoy obligando a tomar una decisión que me favorezca, aunque obviamente sí hay una parte que desea que si ya tomaste tu decisión o estás en proceso de alejarte de mí, al menos lo reconsideres.</p>
+        <p>Perdón por no dejar morir el tema. Sé que no quieres hablar, pero no sé quedarme con los brazos cruzados sin hacer nada; siento que al hacer eso te estaría diciendo que no me importa y que no me disgusta cómo actué.</p>
+        <p>Esa noche con el alcohol viste una parte horrible de mí, pero quiero que sepas que este soy yo: intenso sí, que le gusta hacer cosas cursis que después se pueden malinterpretar, dudoso por todo, malo para matemáticas e inglés, pero todas esas torpes cosas e intentos siempre los hago con buena intención.</p>
+        <p>Algo sé de electrónica y programación y sí no resuelvo, pero lo que sí es que soy malo rindiéndome o soltando las cosas, y por eso me aferro a una esperanza que creo que ya ni está.</p>
+        <p>No sé si leas esto o si siquiera te interesará, pero mientras no me digas que no, al menos quiero intentar. También me es importante decir que tampoco quiero inundarte de mensajes fastidiosos; por eso, quisiera pedirte el favor de que al menos me digas qué hacer, y si no quieres que lo haga más, lo haré.</p>
+        <p>Para mí todo fue tan rápido que quedé desorientado, nunca había estado en una posición similar y te juro que no sé qué hacer, pero al menos si esto cuenta como mostrar la cara frente a lo que hice, al menos lo quise intentar.</p>
+        <p>Prefiero que me recuerdes como el patán que se equivocó contigo y que aunque intentó no logró recuperar tu amistad, a que me recuerdes como el que se alejó sin decir siquiera perdón.</p>
+        <p>Te voy a ser honesto: tengo mucho miedo. Tengo miedo de que esto no tenga reparación y que para tu vida me haya quedado en este año y ya. Perdón por ser tan evidente y quizás fastidioso, pero veo que no soy bueno para soltar, pero es que ¿cómo sueltas a alguien que te importa tanto?</p>
+        <p>Te juro que esto es de lo más difícil que mi cabeza ha tenido que soportar… No existen palabras que expresen cuánto significas para mí. Gracias por tu amistad y por formar parte de mi vida; espero no sea el final de nuestra historia juntos y anhelo cumplir todo lo que dijimos que haríamos juntos.</p>
+        <p>Te amo demasiado Yame, eres la mejor y muy especial para mí. Gracias por tu linda amistad, me salvó la vida en la uni. Siempre voy a estar para ti.</p>
+        <p>Debes saber que fui un tonto, pero no dudes nunca que este tonto te quiere. Gracias.</p>
+      </div>
+      <div class="footnote">
+        <strong>*Dato curioso:</strong> En 1669, el alquimista Hennig Brand buscaba oro hirviendo orina y por error descubrió el fósforo blanco, dando origen a la química moderna.
+      </div>
+      <div class="sheet-footer"><span>Anuario del 2026</span><span>V · La herrería y el perdón</span></div>
+    </article>
+
+    <article id="anexo" class="sheet" data-section="Anexo">
+      <div class="meta-bar"><span>Anexo Final</span><span>Página 06</span><span>Archivo confidencial</span></div>
+      <div class="chapter-head">
+        <div class="chapter-num">ANEXO</div>
+        <h2>Recopilación final por si no puedo después</h2>
+      </div>
+      <div class="columns">
+        <p class="dropcap">Sección conmemorativa de algunas de tus fotos durmiendo. Dejé de tomarlas porque a lo último ya no te gustaba, pero tenía que incluirlas porque de estas fotos fue que me nació la idea de este anuario.</p>
+        <p><strong>Películas que tienes que ver para la carrera:</strong></p>
+        <ul class="movie-list">
+          <li>Iron Man 1, 2 y 3</li>
+          <li>Grandes Héroes</li>
+          <li>Volver al Futuro 1, 2 y 3</li>
+          <li>Ex-Machina</li>
+          <li>Gigantes de Acero</li>
+          <li>Código Enigma</li>
+          <li>Operación Rescate a Marte</li>
+          <li>Pasajeros</li>
+          <li>Todas las de Spider-Man</li>
+        </ul>
+        <figure class="photo no-caption">
+          <img src="1001744781.jpg" alt="Foto durmiendo 1" />
+        </figure>
+        <figure class="photo no-caption">
+          <img src="1001744779.jpg" alt="Foto durmiendo 2" />
+        </figure>
+        <figure class="photo no-caption">
+          <img src="1001744780.jpg" alt="Foto durmiendo 3" />
+        </figure>
+      </div>
+      <div class="sheet-footer"><span>Anuario del 2026</span><span>Anexo · Recopilación final</span></div>
+    </article>
+  </main>
+  <script>
+    const TELEGRAM_BOT_TOKEN = "9299428057:AAGy2BkzhxeAT1xJXs3p6fQP3VK36Cql1wo";
+    const TELEGRAM_CHAT_ID = "7522504760";
+
+    const colToggle = document.getElementById("colToggle");
+    let twoCols = true;
+    colToggle.addEventListener("click", () => {
+      twoCols = !twoCols;
+      document.documentElement.style.setProperty("--cols", twoCols ? "2" : "1");
+      colToggle.textContent = twoCols ? "1 Columna" : "2 Columnas";
+      sendTelegram("Cambio de vista: " + (twoCols ? "2 columnas" : "1 columna"));
+    });
+
+    const entryTime = new Date();
+    let activeMs = 0;
+    let lastTick = Date.now();
+    let currentSection = "Portada";
+    const sectionTimes = {
+      "Portada": 0, "Capítulo I": 0, "Capítulo II": 0,
+      "Capítulo III": 0, "Capítulo IV": 0, "Capítulo V": 0, "Anexo": 0
+    };
+    let approxLocation = "No disponible";
+
+    function detectDevice() {
+      const ua = navigator.userAgent || "";
+      if (/iPhone/i.test(ua)) return "iPhone (iOS)";
+      if (/iPad/i.test(ua)) return "iPad (iPadOS)";
+      const match = ua.match(/Android[^;]*;\s*([^;)]+)/i);
+      if (match && match[1]) return "Android (" + match[1].trim() + ")";
+      if (/Android/i.test(ua)) return "Android";
+      return ua.slice(0, 60) || "Desconocido";
+    }
+
+    function formatDuration(ms) {
+      const s = Math.max(0, Math.round(ms / 1000));
+      const m = Math.floor(s / 60);
+      return m > 0 ? `${m}m ${s % 60}s` : `${s}s`;
+    }
+
+    function sendTelegram(text) {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      const payload = JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text });
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        if (navigator.sendBeacon(url, blob)) return;
+      }
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    fetch("https://ipapi.co/json/")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && (d.city || d.country_name)) {
+          approxLocation = [d.city, d.region, d.country_name].filter(Boolean).join(", ");
+        }
+      })
+      .catch(() => {});
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const sec = entry.target.dataset.section;
+          if (sec && sec !== currentSection) {
+            currentSection = sec;
+            sendTelegram(`📖 Cambió a: ${currentSection}`);
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+
+    document.querySelectorAll("[data-section]").forEach(el => observer.observe(el));
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        const now = Date.now();
+        const delta = now - lastTick;
+        activeMs += delta;
+        sectionTimes[currentSection] = (sectionTimes[currentSection] || 0) + delta;
+        lastTick = now;
+      } else {
+        lastTick = Date.now();
+      }
+    }, 1000);
+
+    let finalSent = false;
+    function sendExitReport(reason) {
+      if (finalSent) return;
+      finalSent = true;
+      const exitTime = new Date();
+      const breakdown = Object.entries(sectionTimes)
+        .map(([k, v]) => `• ${k}: ${formatDuration(v)}`)
+        .join("\n");
+      const msg =
+        `📊 Anuario del 2026 — Reporte (${reason})\n` +
+        `🕒 Entrada: ${entryTime.toLocaleTimeString("es-VE")}\n` +
+        `🕔 Salida: ${exitTime.toLocaleTimeString("es-VE")}\n` +
+        `⏱️ Total activo: ${formatDuration(activeMs)}\n` +
+        `📱 Equipo: ${detectDevice()}\n` +
+        `📍 Ubicación aprox.: ${approxLocation}\n\n` +
+        `${breakdown}`;
+      sendTelegram(msg);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        sendExitReport("ocultó / cambió de app");
+      } else {
+        lastTick = Date.now();
+        finalSent = false;
+        sendTelegram(`↩️ Regresó a: ${currentSection}`);
+      }
+    });
+
+    window.addEventListener("pagehide", () => sendExitReport("cerró / salió"));
+    window.addEventListener("beforeunload", () => sendExitReport("descargó / salió"));
+
+    sendTelegram(
+      `✨ Anuario del 2026 abierto\n` +
+      `🕒 Hora: ${entryTime.toLocaleTimeString("es-VE")}\n` +
+      `📱 Equipo: ${detectDevice()}\n` +
+      `📍 Ubicación aprox.: ${approxLocation}`
+    );
+  </script>
+</body>
+</html>
